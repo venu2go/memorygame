@@ -13,6 +13,24 @@
             --card-front: #ffffff;
             --text-color: #333333;
             --success-color: #4caf50;
+            
+            /* Dark mode variables */
+            --dark-primary-color: #64b5f6;
+            --dark-background-color: #121212;
+            --dark-card-back: #1e88e5;
+            --dark-card-front: #1e1e1e;
+            --dark-text-color: #ffffff;
+            --dark-success-color: #66bb6a;
+        }
+
+        /* Dark mode class */
+        .dark-mode {
+            --primary-color: var(--dark-primary-color);
+            --background-color: var(--dark-background-color);
+            --card-back: var(--dark-card-back);
+            --card-front: var(--dark-card-front);
+            --text-color: var(--dark-text-color);
+            --success-color: var(--dark-success-color);
         }
 
         * {
@@ -54,7 +72,8 @@
             justify-content: space-around;
             flex-wrap: wrap;
             gap: 1rem;
-            background: white;
+            background: var(--card-front);
+            color: var(--text-color);
             padding: 1rem;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -93,6 +112,23 @@
 
         button.active {
             background-color: #0d47a1;
+        }
+
+        /* Theme toggle styles */
+        .theme-toggle {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .theme-btn {
+            background: var(--card-front);
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .theme-btn:hover {
+            background: var(--primary-color);
+            color: white;
         }
 
         /* Game grid styles with responsive layout */
@@ -173,7 +209,8 @@
         }
 
         .modal-content {
-            background: white;
+            background: var(--card-front);
+            color: var(--text-color);
             padding: 2rem;
             border-radius: 8px;
             text-align: center;
@@ -190,7 +227,8 @@
         .scores-list {
             max-width: 600px;
             margin: 1rem auto;
-            background: white;
+            background: var(--card-front);
+            color: var(--text-color);
             padding: 1rem;
             border-radius: 8px;
         }
@@ -240,6 +278,11 @@
         <div class="grid-selector">
             <button class="grid-btn active" data-size="4">4x4 Grid</button>
             <button class="grid-btn" data-size="6">6x6 Grid</button>
+        </div>
+
+        <!-- Theme toggle -->
+        <div class="theme-toggle">
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Dark Mode</button>
         </div>
 
         <!-- Game grid -->
@@ -497,6 +540,27 @@
                 }
             });
         });
+
+        // Dark mode toggle functionality
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const body = document.body;
+
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggleBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Load saved theme preference
+        const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+        if (savedDarkMode) {
+            body.classList.add('dark-mode');
+            themeToggleBtn.textContent = '☀️ Light Mode';
+        }
+
+        // Event listener for theme toggle
+        themeToggleBtn.addEventListener('click', toggleDarkMode);
 
         // Initialize game
         updateScoresList();
